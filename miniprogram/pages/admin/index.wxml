@@ -1,0 +1,219 @@
+<view class="safe-wrap">
+  <view class="panel">
+    <view class="page-head">
+      <view class="page-copy">
+        <view class="title">管理后台</view>
+        <view class="sub-title">{{viewTitle}} · 管理员专属</view>
+      </view>
+      <view class="admin-head-actions page-action">
+        <button class="btn-ghost admin-head-button" size="mini" bindtap="goPasswordChange">改密</button>
+        <button class="btn-ghost admin-head-button" size="mini" bindtap="onRefresh">刷新</button>
+        <button class="btn-ghost admin-head-button admin-logout-button" size="mini" bindtap="onLogout">退出</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="admin-tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="value"
+      class="{{item.className}}"
+      data-view="{{item.value}}"
+      bindtap="switchView"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{isDashboard}}">
+    <view class="metric-grid">
+      <view class="metric-cell">
+        <text class="metric-label">总申请</text>
+        <text class="metric-value">{{stats.totalRequests}}</text>
+      </view>
+      <view class="metric-cell">
+        <text class="metric-label">待审批</text>
+        <text class="metric-value">{{stats.pendingRequests}}</text>
+      </view>
+      <view class="metric-cell">
+        <text class="metric-label">用户数</text>
+        <text class="metric-value">{{stats.totalUsers}}</text>
+      </view>
+      <view class="metric-cell">
+        <text class="metric-label">部门数</text>
+        <text class="metric-value">{{stats.totalDepartments}}</text>
+      </view>
+    </view>
+
+    <view class="panel gap-top">
+      <view class="section-title">状态分布</view>
+      <view class="bar-list">
+        <view class="bar-row" wx:for="{{statusBars}}" wx:key="label">
+          <view class="bar-meta"><text>{{item.label}}</text><text>{{item.count}}</text></view>
+          <view class="bar-track"><view class="bar-fill" style="width: {{item.width}};"></view></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel gap-top">
+      <view class="section-title">类型分布</view>
+      <view class="bar-list">
+        <view class="bar-row" wx:for="{{typeBars}}" wx:key="label">
+          <view class="bar-meta"><text>{{item.label}}</text><text>{{item.count}}</text></view>
+          <view class="bar-track"><view class="bar-fill" style="width: {{item.width}};"></view></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isRequests}}">
+    <view class="panel gap-top">
+      <view class="section-title">申请筛选</view>
+      <view class="form-item">
+        <text class="label">关键词</text>
+        <input class="input" placeholder-class="input-placeholder" placeholder="标题、申请人、编号" value="{{requestKeyword}}" bindinput="onRequestKeywordInput" confirm-type="search" bindconfirm="onSearchRequests" />
+      </view>
+      <view class="filter-row">
+        <view class="filter-cell">
+          <text class="label">状态</text>
+          <picker mode="selector" range="{{statusOptions}}" range-key="label" value="{{requestStatusIndex}}" bindchange="onRequestStatusChange">
+            <view class="picker-field">{{statusOptions[requestStatusIndex].label}}</view>
+          </picker>
+        </view>
+        <view class="filter-cell">
+          <text class="label">类型</text>
+          <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{requestTypeIndex}}" bindchange="onRequestTypeChange">
+            <view class="picker-field">{{typeOptions[requestTypeIndex].label}}</view>
+          </picker>
+        </view>
+      </view>
+      <button class="btn-primary gap-top" bindtap="onSearchRequests" loading="{{loading}}">查询申请</button>
+    </view>
+
+    <view class="panel gap-top empty-panel" wx:if="{{!hasRequests}}">
+      <view class="empty-title">暂无申请</view>
+      <view class="empty-copy">调整筛选条件后重试。</view>
+    </view>
+
+    <view class="list" wx:if="{{hasRequests}}">
+      <view class="record-card" wx:for="{{requests}}" wx:key="id" hover-class="record-card-active" data-id="{{item.id}}" bindtap="goRequestDetail">
+        <view class="row">
+          <view class="record-title">{{item.title}}</view>
+          <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+        <view class="record-meta record-code">{{item.requestCode}} · {{item.requestTypeText}}</view>
+        <view class="record-meta">{{item.applicantName}} · {{item.applicantDepartmentNameText}}</view>
+        <view class="record-meta">{{item.startDate}} 至 {{item.endDate}}（{{item.durationDays}}天）</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isUsers}}">
+    <view class="panel gap-top">
+      <view class="page-head">
+        <view class="section-title">用户维护</view>
+        <button class="btn-ghost page-action" size="mini" bindtap="resetUserForm">清空</button>
+      </view>
+      <view class="form-item">
+        <text class="label">账号</text>
+        <input class="input" placeholder-class="input-placeholder" placeholder="新增时填写" value="{{userForm.username}}" disabled="{{isEditingUser}}" confirm-type="next" bindinput="onUserUsernameInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">姓名</text>
+        <input class="input" placeholder-class="input-placeholder" placeholder="显示姓名" value="{{userForm.displayName}}" confirm-type="next" bindinput="onUserDisplayNameInput" />
+      </view>
+      <view class="filter-row">
+        <view class="filter-cell">
+          <text class="label">角色</text>
+          <picker mode="selector" range="{{roleOptions}}" range-key="label" value="{{userForm.roleIndex}}" bindchange="onUserRoleChange">
+            <view class="picker-field">{{roleOptions[userForm.roleIndex].label}}</view>
+          </picker>
+        </view>
+        <view class="filter-cell">
+          <text class="label">部门</text>
+          <picker mode="selector" range="{{departmentOptions}}" range-key="name" value="{{userForm.departmentIndex}}" bindchange="onUserDepartmentChange">
+            <view class="picker-field">{{departmentOptions[userForm.departmentIndex].name}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="label">密码</text>
+        <input class="input" password placeholder-class="input-placeholder" placeholder="编辑时留空则不修改" value="{{userForm.password}}" confirm-type="done" bindinput="onUserPasswordInput" />
+      </view>
+      <view class="switch-line">
+        <text>启用账号</text>
+        <switch checked="{{userForm.isActive}}" bindchange="onUserActiveChange" color="#1f7a6a" />
+      </view>
+      <button class="btn-primary gap-top" bindtap="saveUser" loading="{{savingUser}}">保存用户</button>
+    </view>
+
+    <view class="list" wx:if="{{hasUsers}}">
+      <view class="record-card" wx:for="{{users}}" wx:key="id">
+        <view class="row">
+          <view class="record-title">{{item.displayName}}</view>
+          <text class="tag {{item.activeClass}}">{{item.activeText}}</text>
+        </view>
+        <view class="record-meta record-code">{{item.username}} · {{item.roleText}}</view>
+        <view class="record-meta">部门: {{item.departmentNameText}}</view>
+        <view class="record-meta">分管: {{item.leaderDepartmentNamesText}}</view>
+        <button class="btn-ghost admin-card-action" data-id="{{item.id}}" bindtap="editUser">编辑</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isDepartments}}">
+    <view class="panel gap-top">
+      <view class="page-head">
+        <view class="section-title">部门配置</view>
+        <button class="btn-ghost page-action" size="mini" bindtap="resetDepartmentForm">清空</button>
+      </view>
+      <view class="form-item">
+        <text class="label">部门名称</text>
+        <input class="input" placeholder-class="input-placeholder" placeholder="例如: 综合部" value="{{departmentForm.name}}" confirm-type="done" bindinput="onDepartmentNameInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">部门负责人</text>
+        <picker mode="selector" range="{{headOptions}}" range-key="name" value="{{departmentForm.headIndex}}" bindchange="onDepartmentHeadChange">
+          <view class="picker-field">{{headOptions[departmentForm.headIndex].name}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">分管领导</text>
+        <picker mode="selector" range="{{leaderOptions}}" range-key="name" value="{{departmentForm.leaderIndex}}" bindchange="onDepartmentLeaderChange">
+          <view class="picker-field">{{leaderOptions[departmentForm.leaderIndex].name}}</view>
+        </picker>
+      </view>
+      <button class="btn-primary gap-top" bindtap="saveDepartment" loading="{{savingDepartment}}">保存部门</button>
+    </view>
+
+    <view class="list" wx:if="{{hasDepartments}}">
+      <view class="record-card" wx:for="{{departments}}" wx:key="id">
+        <view class="record-title">{{item.name}}</view>
+        <view class="record-meta">负责人: {{item.headNameText}}</view>
+        <view class="record-meta">分管领导: {{item.leaderNameText}}</view>
+        <button class="btn-ghost admin-card-action" data-id="{{item.id}}" bindtap="editDepartment">编辑</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isRoles}}">
+    <view class="panel gap-top">
+      <view class="section-title">角色名称</view>
+      <view class="sub-title">修改显示名称，不改变系统内部角色码。</view>
+    </view>
+
+    <view class="list" wx:if="{{hasRoles}}">
+      <view class="record-card role-card" wx:for="{{roles}}" wx:key="code">
+        <view class="row">
+          <view>
+            <view class="record-title">{{item.displayName}}</view>
+            <view class="record-meta record-code">{{item.code}}</view>
+          </view>
+        </view>
+        <view class="form-item">
+          <text class="label">显示名称</text>
+          <input class="input" placeholder-class="input-placeholder" placeholder="例如：局长、校长" value="{{item.inputValue}}" data-code="{{item.code}}" bindinput="onRoleNameInput" confirm-type="done" />
+        </view>
+        <button class="btn-primary admin-card-action" data-code="{{item.code}}" bindtap="saveRole" loading="{{item.isSaving}}">保存角色</button>
+      </view>
+    </view>
+  </view>
+</view>

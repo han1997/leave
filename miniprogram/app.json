@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/home/index",
+    "pages/apply/index",
+    "pages/records/index",
+    "pages/record-detail/index",
+    "pages/approve/index",
+    "pages/admin/index",
+    "pages/password-change/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#f4f7fb",
+    "navigationBarTitleText": "请销假及外出报备",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

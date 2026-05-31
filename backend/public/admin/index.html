@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>请销假后台管理</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">假</span>
+        <div>
+          <h1>流程后台</h1>
+          <p>请销假及外出报备</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">看板</button>
+        <button class="nav-item" data-view="requests">申请记录</button>
+        <button class="nav-item" data-view="users">用户管理</button>
+        <button class="nav-item" data-view="departments">部门配置</button>
+        <button class="nav-item" data-view="roles">角色配置</button>
+      </nav>
+      <div class="session-card">
+        <p id="adminName">未登录</p>
+        <button id="togglePasswordBtn" class="ghost small">修改密码</button>
+        <button id="logoutBtn" class="ghost small">退出登录</button>
+        <form id="passwordForm" class="password-form hidden">
+          <label><span>原密码</span><input id="oldPassword" type="password" autocomplete="current-password" placeholder="当前密码"></label>
+          <label><span>新密码</span><input id="newPassword" type="password" autocomplete="new-password" placeholder="至少 6 位"></label>
+          <label><span>确认新密码</span><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="再次输入新密码"></label>
+          <button class="primary small" type="submit">确认修改</button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="loginPanel" class="login-panel">
+        <div class="login-card">
+          <p class="eyebrow">Admin Console</p>
+          <h2>管理员登录</h2>
+          <p class="hint">请使用管理员账号进入后台。账号信息见 README。</p>
+          <label>
+            <span>账号</span>
+            <input id="loginUsername" autocomplete="username" placeholder="请输入账号">
+          </label>
+          <label>
+            <span>密码</span>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入密码">
+          </label>
+          <button id="loginBtn" class="primary">登录后台</button>
+        </div>
+      </section>
+
+      <section id="appPanel" class="app-panel hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Workflow Control</p>
+            <h2 id="viewTitle">看板</h2>
+          </div>
+          <button id="refreshBtn" class="ghost">刷新</button>
+        </header>
+
+        <section id="dashboardView" class="view">
+          <div class="metrics">
+            <article class="metric">
+              <span>总申请</span>
+              <strong id="metricRequests">0</strong>
+            </article>
+            <article class="metric">
+              <span>待审批</span>
+              <strong id="metricPending">0</strong>
+            </article>
+            <article class="metric">
+              <span>用户数</span>
+              <strong id="metricUsers">0</strong>
+            </article>
+            <article class="metric">
+              <span>部门数</span>
+              <strong id="metricDepartments">0</strong>
+            </article>
+          </div>
+          <div class="split">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>状态分布</h3>
+              </div>
+              <div id="statusBars" class="bar-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h3>类型分布</h3>
+              </div>
+              <div id="typeBars" class="bar-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="requestsView" class="view hidden">
+          <div class="toolbar">
+            <input id="requestKeyword" placeholder="搜索标题、申请人、编号">
+            <select id="requestStatus">
+              <option value="">全部状态</option>
+              <option value="PENDING">审批中</option>
+              <option value="APPROVED">已通过</option>
+              <option value="REJECTED">已驳回</option>
+            </select>
+            <select id="requestType">
+              <option value="">全部类型</option>
+              <option value="LEAVE">请假</option>
+              <option value="OUTBOUND_PERSONAL">外出报备</option>
+              <option value="OUTBOUND_WORK">因公外出</option>
+            </select>
+            <button id="searchRequestsBtn" class="primary">查询</button>
+          </div>
+          <section class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>编号</th>
+                    <th>标题</th>
+                    <th>申请人</th>
+                    <th>类型</th>
+                    <th>时间</th>
+                    <th>状态</th>
+                  </tr>
+                </thead>
+                <tbody id="requestsTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="usersView" class="view hidden">
+          <section class="panel form-panel">
+            <div class="panel-head">
+              <h3>新增/编辑用户</h3>
+              <button id="resetUserFormBtn" class="ghost small">清空</button>
+            </div>
+            <form id="userForm" class="grid-form">
+              <input type="hidden" id="userId">
+              <label><span>账号</span><input id="userUsername" required placeholder="唯一账号"></label>
+              <label><span>姓名</span><input id="userDisplayName" required placeholder="显示姓名"></label>
+              <label><span>角色</span><select id="userRole"></select></label>
+              <label><span>所属部门</span><select id="userDepartment"></select></label>
+              <label><span>密码</span><input id="userPassword" type="password" placeholder="编辑时留空则不修改"></label>
+              <label class="switch-line"><input id="userActive" type="checkbox" checked><span>启用账号</span></label>
+              <button class="primary" type="submit">保存用户</button>
+            </form>
+          </section>
+          <section class="panel gap">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>账号</th>
+                    <th>姓名</th>
+                    <th>角色</th>
+                    <th>部门</th>
+                    <th>分管部门</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="departmentsView" class="view hidden">
+          <section class="panel form-panel">
+            <div class="panel-head">
+              <h3>新增/编辑部门</h3>
+              <button id="resetDepartmentFormBtn" class="ghost small">清空</button>
+            </div>
+            <form id="departmentForm" class="grid-form">
+              <input type="hidden" id="departmentId">
+              <label><span>部门名称</span><input id="departmentName" required placeholder="例如：综合部"></label>
+              <label><span>部门负责人</span><select id="departmentHead"></select></label>
+              <label><span>分管领导</span><select id="departmentLeader"></select></label>
+              <button class="primary" type="submit">保存部门</button>
+            </form>
+          </section>
+          <section class="panel gap">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>部门</th>
+                    <th>部门负责人</th>
+                    <th>分管领导</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="departmentsTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="rolesView" class="view hidden">
+          <section class="panel form-panel">
+            <div class="panel-head">
+              <div>
+                <h3>角色名称</h3>
+                <p class="panel-note">这里只修改界面显示名称，不改变审批流使用的角色码。</p>
+              </div>
+            </div>
+            <div id="rolesList" class="role-editor"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

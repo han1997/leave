@@ -1,0 +1,13 @@
+backend/node_modules/
+node_modules/
+backend/data/
+*.db
+*.sqlite
+*.log
+.env
+backend/.env
+backend/.env.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

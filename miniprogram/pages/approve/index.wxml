@@ -1,0 +1,28 @@
+<view class="safe-wrap">
+  <view class="panel">
+    <view class="page-head">
+      <view class="page-copy">
+        <view class="title">待我审批</view>
+        <view class="sub-title">当前节点属于你的待办，共 {{records.length}} 条</view>
+      </view>
+      <button class="btn-ghost page-action" size="mini" bindtap="onRefresh">刷新</button>
+    </view>
+  </view>
+
+  <view class="panel gap-top empty-panel" wx:if="{{!records.length}}">
+    <view class="empty-title">暂无待办</view>
+    <view class="empty-copy">轮到你审批的申请会显示在这里。</view>
+  </view>
+
+  <view class="list" wx:if="{{records.length}}">
+    <view class="record-card" hover-class="record-card-active" wx:for="{{records}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="row">
+        <view class="record-title">{{item.title}}</view>
+        <text class="tag tag-pending">待审批</text>
+      </view>
+      <view class="record-meta record-code">{{item.requestCode}} · {{item.requestTypeText}}</view>
+      <view class="record-meta">{{item.applicantName}} · {{item.applicantDepartmentNameText}}</view>
+      <view class="record-meta">{{item.startDate}} 至 {{item.endDate}}</view>
+    </view>
+  </view>
+</view>

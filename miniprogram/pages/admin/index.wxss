@@ -1,0 +1,151 @@
+.admin-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8rpx;
+  margin-top: 18rpx;
+  padding: 8rpx;
+  border: 1rpx solid #d8e0ea;
+  border-radius: 18rpx;
+  background: #eef3f8;
+}
+
+.admin-tab {
+  min-height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14rpx;
+  color: #5e6b7c;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.admin-tab-active {
+  background: #fbfcfe;
+  color: #1f7a6a;
+  box-shadow: 0 6rpx 14rpx rgba(30, 40, 60, 0.05);
+}
+
+.admin-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-shrink: 0;
+}
+
+.admin-head-button {
+  min-width: 96rpx;
+}
+
+.admin-logout-button {
+  color: #c24747;
+  border-color: #efc7c7;
+  background: #fdf7f7;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14rpx;
+  margin-top: 18rpx;
+}
+
+.metric-cell {
+  min-height: 132rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22rpx;
+  border: 1rpx solid #d8e0ea;
+  border-radius: 18rpx;
+  background: #fbfcfe;
+}
+
+.metric-label {
+  color: #5e6b7c;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.metric-value {
+  color: #1d2a3a;
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 18rpx;
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  color: #5e6b7c;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.bar-track {
+  height: 12rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: #eef3f8;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: #1f7a6a;
+}
+
+.filter-row {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 24rpx;
+}
+
+.filter-cell {
+  flex: 1;
+  min-width: 0;
+}
+
+.filter-cell .picker-field {
+  min-height: 78rpx;
+  font-size: 26rpx;
+}
+
+.switch-line {
+  min-height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-top: 22rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid #d8e0ea;
+  border-radius: 16rpx;
+  background: #fcfdff;
+  color: #1d2a3a;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.admin-card-action {
+  width: 100%;
+  margin-top: 18rpx;
+}
+
+.role-card .form-item {
+  margin-top: 18rpx;
+}

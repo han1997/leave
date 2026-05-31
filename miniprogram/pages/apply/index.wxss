@@ -1,0 +1,44 @@
+.date-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.date-cell {
+  flex: 1;
+}
+
+.switch-list {
+  margin-top: 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.switch-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  border: 1rpx solid #d8e0ea;
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+  background: #fcfdff;
+}
+
+.switch-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.switch-title {
+  font-size: 26rpx;
+  color: #1d2a3a;
+  font-weight: 600;
+}
+
+.switch-desc {
+  font-size: 22rpx;
+  color: #8b97a8;
+  margin-top: 4rpx;
+}

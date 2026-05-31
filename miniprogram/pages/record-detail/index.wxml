@@ -1,0 +1,62 @@
+<view class="safe-wrap" wx:if="{{detail}}">
+  <view class="panel">
+    <view class="page-head">
+      <view class="page-copy">
+        <view class="title">{{detail.title}}</view>
+        <view class="sub-title">{{detail.requestCode}} · {{detail.requestTypeText}}</view>
+      </view>
+      <text class="tag {{detail.statusClass}} page-action">{{detail.statusText}}</text>
+    </view>
+  </view>
+
+  <view class="panel gap-top">
+    <view class="section-title">基础信息</view>
+    <view class="kv-list">
+      <view class="kv"><text class="k">申请人</text><text class="v">{{detail.applicantName}}</text></view>
+      <view class="kv"><text class="k">部门</text><text class="v">{{detail.applicantDepartmentNameText}}</text></view>
+      <view class="kv"><text class="k">时间</text><text class="v">{{detail.startDate}} 至 {{detail.endDate}}（{{detail.durationDays}}天）</text></view>
+      <view class="kv"><text class="k">目的地</text><text class="v">{{detail.destinationText}}</text></view>
+      <view class="kv"><text class="k">事由</text><text class="v">{{detail.reason}}</text></view>
+    </view>
+  </view>
+
+  <view class="panel gap-top">
+    <view class="section-title">审批链</view>
+    <view class="step-list">
+      <view class="step" wx:for="{{detail.steps}}" wx:key="id">
+        <view class="step-index">{{item.level}}</view>
+        <view class="step-body">
+          <view class="row">
+            <text class="step-title">{{item.roleText}}</text>
+            <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+          </view>
+          <view class="step-meta">审批人: {{item.approverNameText}}</view>
+          <view class="step-meta" wx:if="{{item.comment}}">意见: {{item.comment}}</view>
+          <view class="step-meta" wx:if="{{item.actedAt}}">时间: {{item.actedAt}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel gap-top">
+    <view class="section-title">流转日志</view>
+    <view class="log-list">
+      <view class="log" wx:for="{{detail.logs}}" wx:key="id">
+        <view class="row">
+          <text class="log-action">{{item.action}}</text>
+          <text class="log-time">{{item.createdAt}}</text>
+        </view>
+        <view class="log-detail">{{item.operatorName}} {{item.detailText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel gap-top" wx:if="{{canApprove}}">
+    <view class="section-title">审批操作</view>
+    <textarea class="textarea gap-top" placeholder-class="textarea-placeholder" placeholder="通过可选填，驳回必填" value="{{comment}}" bindinput="onCommentInput" />
+    <view class="action-row">
+      <button class="btn-danger" bindtap="onReject" loading="{{acting}}">驳回</button>
+      <button class="btn-primary" bindtap="onApprove" loading="{{acting}}">通过</button>
+    </view>
+  </view>
+</view>

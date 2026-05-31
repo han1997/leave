@@ -1,0 +1,27 @@
+<view class="safe-wrap">
+  <view class="panel">
+    <view class="page-head">
+      <view class="page-copy">
+        <view class="title">修改密码</view>
+        <view class="sub-title">修改后将退出当前登录，需要重新登录。</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel gap-top">
+    <view class="section-title">账号验证</view>
+    <view class="form-item">
+      <text class="label">原密码</text>
+      <input class="input" password placeholder-class="input-placeholder" placeholder="请输入当前密码" value="{{form.oldPassword}}" bindinput="onOldPasswordInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">新密码</text>
+      <input class="input" password placeholder-class="input-placeholder" placeholder="至少 6 位" value="{{form.newPassword}}" bindinput="onNewPasswordInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">确认新密码</text>
+      <input class="input" password placeholder-class="input-placeholder" placeholder="再次输入新密码" value="{{form.confirmPassword}}" bindinput="onConfirmPasswordInput" />
+    </view>
+    <button class="btn-primary gap-top" loading="{{loading}}" bindtap="onSubmit">确认修改</button>
+  </view>
+</view>

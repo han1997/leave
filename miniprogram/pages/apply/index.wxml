@@ -1,0 +1,96 @@
+<view class="safe-wrap">
+  <view class="panel">
+    <view class="title">新建申请</view>
+    <view class="sub-title">系统会按事项类型、天数和目的地生成审批链。</view>
+  </view>
+
+  <view class="panel gap-top">
+    <view class="section-title">事项信息</view>
+    <view class="form-item">
+      <text class="label">申请类型</text>
+      <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker-field">{{typeOptions[typeIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">标题</text>
+      <input class="input" placeholder-class="input-placeholder" placeholder="例如: 年休假 / 周末离县 / 出差培训" value="{{form.title}}" confirm-type="next" bindinput="onTitleInput" />
+    </view>
+
+    <view class="date-row">
+      <view class="date-cell">
+        <text class="label">开始日期</text>
+        <picker mode="date" value="{{form.startDate}}" bindchange="onStartChange">
+          <view class="picker-field">{{form.startDate}}</view>
+        </picker>
+      </view>
+      <view class="date-cell">
+        <text class="label">结束日期</text>
+        <picker mode="date" value="{{form.endDate}}" bindchange="onEndChange">
+          <view class="picker-field">{{form.endDate}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">目的地</text>
+      <input class="input" placeholder-class="input-placeholder" placeholder="填写县外、市外或出差地点" value="{{form.destination}}" confirm-type="next" bindinput="onDestinationInput" />
+    </view>
+
+    <view class="form-item" wx:if="{{isOutboundWork}}">
+      <text class="label">用人出差部门</text>
+      <picker mode="selector" range="{{departments}}" range-key="name" value="{{deptIndex}}" bindchange="onDeptChange">
+        <view class="picker-field">{{hostDeptName}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="panel gap-top">
+    <view class="section-title">规则条件</view>
+    <view class="sub-title">以下条件会影响审批节点，请按实际情况勾选。</view>
+    <view class="switch-list">
+      <view class="switch-item" wx:if="{{showOutboundRules}}">
+        <view class="switch-copy">
+          <view class="switch-title">离开县城</view>
+          <view class="switch-desc">外出报备触发条件之一</view>
+        </view>
+        <switch checked="{{form.leaveCounty}}" bindchange="onLeaveCountyChange" color="#1f7a6a" />
+      </view>
+
+      <view class="switch-item" wx:if="{{isOutboundWork}}">
+        <view class="switch-copy">
+          <view class="switch-title">离开市</view>
+          <view class="switch-desc">跨市因公外出需最高审批角色签批</view>
+        </view>
+        <switch checked="{{form.leaveCity}}" bindchange="onLeaveCityChange" color="#1f7a6a" />
+      </view>
+
+      <view class="switch-item" wx:if="{{isOutboundPersonal}}">
+        <view class="switch-copy">
+          <view class="switch-title">节假日/双休日</view>
+          <view class="switch-desc">开启后按离县外出报备处理</view>
+        </view>
+        <switch checked="{{form.holidayFlag}}" bindchange="onHolidayChange" color="#1f7a6a" />
+      </view>
+
+      <view class="switch-item" wx:if="{{isOutboundPersonal}}">
+        <view class="switch-copy">
+          <view class="switch-title">离县回家</view>
+          <view class="switch-desc">回家只需部门负责人审批</view>
+        </view>
+        <switch checked="{{form.returnHome}}" bindchange="onReturnHomeChange" color="#1f7a6a" />
+      </view>
+    </view>
+  </view>
+
+  <view class="panel gap-top">
+    <view class="section-title">事由</view>
+    <view class="form-item">
+      <text class="label">具体说明</text>
+      <textarea class="textarea" placeholder-class="textarea-placeholder" placeholder="请填写具体事由、联系人、交通方式等" value="{{form.reason}}" bindinput="onReasonInput" />
+    </view>
+
+    <button class="btn-primary gap-top" loading="{{submitting}}" bindtap="onSubmit">提交申请</button>
+  </view>
+</view>

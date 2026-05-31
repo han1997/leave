@@ -1,0 +1,18 @@
+<view class="safe-wrap">
+  <view class="panel login-panel">
+    <view class="title">请销假及外出报备</view>
+    <view class="sub-title">员工进入申请审批，管理员直接进入管理后台。</view>
+
+    <view class="form-item">
+      <text class="label">账号</text>
+      <input class="input" placeholder-class="input-placeholder" placeholder="例如: staff_zh_1" value="{{form.username}}" confirm-type="next" bindinput="onUsernameInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">密码</text>
+      <input class="input" password placeholder-class="input-placeholder" placeholder="请输入密码" value="{{form.password}}" confirm-type="done" bindinput="onPasswordInput" />
+    </view>
+
+    <button class="btn-primary gap-top" loading="{{loading}}" bindtap="onLogin">登录</button>
+  </view>
+</view>

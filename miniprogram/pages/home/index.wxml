@@ -1,0 +1,72 @@
+<view class="safe-wrap">
+  <view class="panel home-head">
+    <view class="page-head">
+      <view class="page-copy">
+        <view class="title">工作台</view>
+        <view class="sub-title">{{displayName}} · {{roleText}}</view>
+        <view class="home-dept">{{departmentName}}</view>
+      </view>
+      <view class="page-actions">
+        <button class="btn-ghost page-action" size="mini" bindtap="goPasswordChange">改密</button>
+        <button class="btn-ghost page-action" size="mini" bindtap="onLogout">退出</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-list">
+    <view class="quick-item primary-entry" hover-class="quick-item-active" bindtap="goApply" wx:if="{{!isAdmin}}">
+      <view class="quick-index">01</view>
+      <view class="quick-copy">
+        <text class="quick-title">提交申请</text>
+        <text class="quick-desc">请假、外出报备、因公外出</text>
+      </view>
+      <text class="quick-action">进入</text>
+    </view>
+    <view class="quick-item" hover-class="quick-item-active" bindtap="goRecords" wx:if="{{!isAdmin}}">
+      <view class="quick-index">02</view>
+      <view class="quick-copy">
+        <text class="quick-title">我的记录</text>
+        <text class="quick-desc">历史申请和办理状态</text>
+      </view>
+      <text class="quick-action">查看</text>
+    </view>
+    <view class="quick-item" hover-class="quick-item-active" bindtap="goApprovals" wx:if="{{canApprove}}">
+      <view class="quick-index">03</view>
+      <view class="quick-copy">
+        <text class="quick-title">待我审批</text>
+        <text class="quick-desc">当前节点属于你的待办</text>
+      </view>
+      <text class="quick-action">处理</text>
+    </view>
+    <view class="quick-item admin-entry" hover-class="quick-item-active" bindtap="goAdmin" wx:if="{{isAdmin}}">
+      <view class="quick-index">04</view>
+      <view class="quick-copy">
+        <text class="quick-title">管理后台</text>
+        <text class="quick-desc">看板、申请、用户、部门和角色配置</text>
+      </view>
+      <text class="quick-action">管理</text>
+    </view>
+  </view>
+
+  <view class="panel gap-top">
+    <view class="section-title">流程规则</view>
+    <view class="flow-list">
+      <view class="flow-item">
+        <text class="flow-index">1</text>
+        <text>部门负责人请假：分管领导审批后流转至最高审批角色。</text>
+      </view>
+      <view class="flow-item">
+        <text class="flow-index">2</text>
+        <text>普通员工请假：按天数流转至部门负责人、分管领导或最高审批角色。</text>
+      </view>
+      <view class="flow-item">
+        <text class="flow-index">3</text>
+        <text>节假日、双休日离县外出：按是否回家分流审批。</text>
+      </view>
+      <view class="flow-item">
+        <text class="flow-index">4</text>
+        <text>因公外出：按离县、离市和用人出差部门逐级审批。</text>
+      </view>
+    </view>
+  </view>
+</view>
